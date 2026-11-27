@@ -133,9 +133,9 @@ def chat(request: ChatRequest):
             detail="The AI service could not complete your request.",
         ) from exc
 
-    # except Exception as exc:
-    #     logger.exception("Unexpected error while generating an AI response")
-    #     raise HTTPException(
-    #         status_code=500,
-    #         detail="An unexpected error occurred while generating the response.",
-    #     ) from exc
+    except Exception as exc:
+        logger.exception("Unexpected error while generating an AI response")
+        raise HTTPException(
+            status_code=500,
+            detail="An unexpected error occurred while generating the response.",
+        ) from exc
